@@ -1,8 +1,14 @@
 {
   "work_id": "bartleby_scrivener",
+  "built_utc": "2026-03-09T23:03:52.805060+00:00",
   "inputs": {
     "source_kind": "gutenberg",
     "ebook_id": 11231,
-    "url": "https://www.gutenberg.org/cache/epub/11231/pg11231.txt"
-  }
+    "url": "https://www.gutenberg.org/cache/epub/11231/pg11231.txt",
+    "raw_sha256": "357752c69d24633ecac00e46528c8c4755def6dc6b6dd80401ff3d606a22b57c"
+  },
+  "outputs": {
+    "canonical_sha256": "3b667513121eb9fae862ae6f42399175d662f13311bc4e561390b1ad2a14697d"
+  },
+  "notes": "Canonical output is cleaned and contains no Gutenberg boilerplate markers."
 }
