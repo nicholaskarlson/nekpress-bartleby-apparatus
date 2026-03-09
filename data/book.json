@@ -1,0 +1,12 @@
+{
+  "work_id": "bartleby_scrivener",
+  "canonical_filename": "bartleby_scrivener.txt",
+  "canonical_heading_markers": [
+    "BARTLEBY, THE SCRIVENER"
+  ],
+  "repos": {
+    "ingest": "nicholaskarlson/nekpress-bartleby-ingest",
+    "analysis": "nicholaskarlson/nekpress-bartleby-apparatus",
+    "apparatus_public": null
+  }
+}
