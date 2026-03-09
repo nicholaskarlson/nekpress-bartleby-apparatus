@@ -15,25 +15,46 @@ STOP = {
     "what","when","where","why","how","than","then","there","here","very","too","can","could","would","should",
 }
 
-LEX_CONFINEMENT = {
-    "room","rooms","nursery","bed","beds","door","doors","lock","locked","key","keys","bar","bars","barred",
-    "window","windows","wall","walls","wallpaper","gate","gates","fence","fenced","ring","rings","rail","rails",
-    "chair","chairs","floor","floors","ceiling","ceilings","paper","pattern","patterns",
+# Bartleby-oriented lexicons.
+# Goal: provide broad, interpretable signals for "constraints" in an office/legal-copying setting,
+# while staying robust (no overfitting to one proper noun).
+LEX_OFFICE_CONFINEMENT = {
+    # office space / partition / enclosure
+    "office","offices","room","rooms","door","doors","wall","walls","window","windows","screen","screens",
+    "partition","partitions","corner","corners","alcove","desk","desks","table","tables","chair","chairs",
+    "closet","closets","passage","passages","hall","halls","hallway","stairs","stair","stairway",
+    # spatial control
+    "shut","shuts","shutting","closed","close","closes","closing","open","opens","opening","locked","lock","key","keys",
 }
 
-LEX_SCHEDULE = {
+LEX_LABOR_SCHEDULE = {
+    # time / rhythm / routine
     "day","days","night","nights","morning","mornings","evening","evenings","hour","hours","time","times",
-    "rest","rests","resting","sleep","sleeps","sleeping","awake","awoke","wake","waking",
+    "noon","week","weeks","sunday","monday","tuesday","wednesday","thursday","friday","saturday",
+    # work / fatigue / pacing
+    "work","works","working","worked","labor","labour","task","tasks","job","jobs","duty","duties",
+    "copy","copies","copying","copied","write","writes","writing","written",
+    "rest","rests","resting","sleep","sleeps","sleeping","awake","awoke","wake","waking","tired","fatigue","weary",
 }
 
-LEX_SURVEILLANCE = {
+LEX_SURVEILLANCE_AUTHORITY = {
+    # observation / supervision / command
     "watch","watches","watching","see","sees","seeing","seen","look","looks","looking","eye","eyes","observe",
     "observed","observing","notice","noticed","noticing","glance","glanced",
+    "call","calls","called","order","orders","ordered","command","commands","commanded",
+    "ask","asks","asked","request","requests","requested","reply","replies","replied",
+    "master","chief","boss","employer","clerk","clerks","scrivener","scriveners",
 }
 
-LEX_SELF_CENSOR = {
-    "write","writes","writing","written","paper","journal","diary","secret","secrets","hide","hides","hiding",
-    "conceal","concealed","concealing","quiet","quietly","silence","silent","speak","speaks","speaking",
+LEX_DOCUMENT_CONTROL = {
+    # document flow / law-office artifacts / administrative constraint
+    "paper","papers","document","documents","copy","copies","copying","manuscript","manuscripts",
+    "writing","written","written","ink","pen","pens","pencil","pencils",
+    "proof","proofs","examine","examined","examining","compare","compared","comparison",
+    "original","originals","duplicate","duplicates",
+    # legal / transactional office vocabulary (broad)
+    "law","legal","attorney","attorneys","client","clients","court","courts","deed","deeds",
+    "bond","bonds","mortgage","mortgages","title","titles","clause","clauses",
 }
 
 def tokenize(s: str) -> list[str]:
@@ -93,19 +114,19 @@ def main() -> None:
             "start_word",
             "end_word_exclusive",
             "word_count",
-            "confinement_hits","confinement_per_1k",
-            "schedule_hits","schedule_per_1k",
-            "surveillance_hits","surveillance_per_1k",
-            "self_censor_hits","self_censor_per_1k",
+            "office_confinement_hits","office_confinement_per_1k",
+            "labor_schedule_hits","labor_schedule_per_1k",
+            "surveillance_authority_hits","surveillance_authority_per_1k",
+            "document_control_hits","document_control_per_1k",
             "constraint_index_per_1k",
         ])
         start = 0
         for i, win in enumerate(windows, start=1):
             wc = len(win)
-            c1 = count_hits(win, LEX_CONFINEMENT)
-            c2 = count_hits(win, LEX_SCHEDULE)
-            c3 = count_hits(win, LEX_SURVEILLANCE)
-            c4 = count_hits(win, LEX_SELF_CENSOR)
+            c1 = count_hits(win, LEX_OFFICE_CONFINEMENT)
+            c2 = count_hits(win, LEX_LABOR_SCHEDULE)
+            c3 = count_hits(win, LEX_SURVEILLANCE_AUTHORITY)
+            c4 = count_hits(win, LEX_DOCUMENT_CONTROL)
             idx = per_1k(c1 + c2 + c3 + c4, wc)
             end = start + wc
             w.writerow([
